@@ -1,0 +1,46 @@
+services:
+  # --- Cobalt (미디어 다운로더) ---
+  cobalt-api:
+    image: ghcr.io/imputnet/cobalt:11
+    init: true
+    read_only: true
+    restart: unless-stopped
+    container_name: cobalt-api
+    ports:
+      - "9000:9000"
+    environment:
+      API_URL: "http://cobalt-api:9000/"
+
+  # --- Bot (Telegram) ---
+  bot:
+    build: ./bot
+    restart: unless-stopped
+    container_name: archiver-bot
+    env_file:
+      - ./bot/.env
+      - ./pipeline/.env
+    volumes:
+      # pipeline 디렉토리를 마운트 (봇에서 파이프라인 subprocess 실행)
+      - ./pipeline:/pipeline:ro
+    depends_on:
+      - cobalt-api
+
+  # --- Dashboard (FastAPI) ---
+  dashboard:
+    build: ./dashboard
+    restart: unless-stopped
+    container_name: archiver-dashboard
+    env_file: ./dashboard/.env
+    ports:
+      - "8000:8000"
+
+  # --- Cloudflare Tunnel ---
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    container_name: cloudflared
+    command: tunnel run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - dashboard

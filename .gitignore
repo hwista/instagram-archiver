@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Environment variables (크레덴셜 보호)
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
+
+# Cobalt cookies (민감 정보)
+cobalt/cookies/
+
+# Claude Code 개인 설정 (팀원별 다를 수 있음)
+.claude/settings.local.json
+
+# Temp / downloads
+tmp/
+temp/
+downloads/
+*.tmp

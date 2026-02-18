@@ -1,0 +1,7 @@
+httpx
+supabase
+google-generativeai
+notion-client
+python-dotenv
+yt-dlp
+trafilatura

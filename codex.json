@@ -1,0 +1,5 @@
+{
+  "model": "o4-mini",
+  "approval_mode": "auto-edit",
+  "sandbox": "docker"
+}

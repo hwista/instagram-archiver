@@ -1,0 +1,17 @@
+services:
+  cobalt-api:
+    image: ghcr.io/imputnet/cobalt:11
+    init: true
+    read_only: true
+    restart: unless-stopped
+    container_name: cobalt-api
+    ports:
+      - 9000:9000/tcp
+    environment:
+      API_URL: "http://localhost:9000/"
+      # 비공개 계정 콘텐츠가 필요하면 아래 COOKIE_PATH 주석 해제
+      # COOKIE_PATH: "/cookies.json"
+    # 쿠키 사용 시 아래 volumes 주석 해제
+    # cookies.json 파일을 이 docker-compose.yml과 같은 디렉토리에 배치
+    # volumes:
+    #   - ./cookies.json:/cookies.json:ro

@@ -1,0 +1,9 @@
+python-telegram-bot==21.*
+supabase
+python-dotenv
+# pipeline subprocess 실행에 필요한 의존성
+httpx
+google-generativeai
+notion-client
+yt-dlp
+trafilatura
